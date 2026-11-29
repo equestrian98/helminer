@@ -1,0 +1,16 @@
+{
+  email {$ACME_EMAIL}
+  acme_ca https://acme-v02.api.letsencrypt.org/directory
+}
+{$MINER_FQDN} {
+  tls {
+    dns inwx {
+      username {env.INWX_USERNAME}
+      password {env.INWX_PASSWORD}
+    }
+  }
+  import meter.caddy
+  handle {
+    reverse_proxy {$MINER_IP}:80
+  }
+}

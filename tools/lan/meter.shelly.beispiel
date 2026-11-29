@@ -1,0 +1,16 @@
+# Kanal 0 der Messsteckdose. Nur diese feste Statusabfrage geht zum Messgerät.
+handle /meter/power {
+  @read method GET
+  handle @read {
+    route {
+      rewrite * /rpc/Switch.GetStatus?id=0
+      reverse_proxy 192.0.2.30:80 {
+        header_up -Authorization
+        header_up -Cookie
+        header_up Host {upstream_hostport}
+        header_down Cache-Control no-store
+      }
+    }
+  }
+  respond 405
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=HelMiner-Audit lesen und archivieren
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/helminer/archiv.env
+ExecStart=/usr/bin/python3 %h/.local/share/helminer/archiv.py
+StateDirectory=helminer
+UMask=0077
+NoNewPrivileges=yes

@@ -1,0 +1,10 @@
+{
+  skip_install_trust
+}
+{$MINER_FQDN} {
+  tls internal
+  import meter.caddy
+  handle {
+    reverse_proxy {$MINER_IP}:80
+  }
+}

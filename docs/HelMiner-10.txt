@@ -1,0 +1,119 @@
+HelMiner 10 · Schnellstart auf dem Heltec V4
+
+1. USB-Paket entpacken, Aktualisieren.cmd starten und den angezeigten COM-Port wählen.
+   „UPDATE“ bestätigt das V4-Update. Bei Bedarf PRG loslassen und RST kurz drücken.
+   Der V4-Updater prüft Gerät, Flashgröße, Partitionstabelle und Prüfsummen.
+2. Wie bisher die HTTP-IP vom OLED öffnen. Der erste Start mit HelMiner 10 ist
+   bei einer Aktualisierung von 9.2 ohne Webpasswort. Änderungen am Gerät
+   benötigen die sechsstellige PIN auf der OLED-Seite „Web-PIN“.
+3. Unter Einstellungen → Lokaler Zugriff findest du den individuellen Namen
+   helminer-xxxxxx.local. mDNS setzt Unterstützung am Client und Multicast im LAN
+   voraus. Der direkte IP-Zugang funktioniert ebenfalls. Für eigene DNS-Namen
+   in UniFi einen A-Eintrag auf den Heltec setzen.
+
+HTTPS direkt auf dem Heltec
+
+• Bei eigenem Namen zuerst unter DNS und HTTPS den tatsächlich verwendeten Namen
+  speichern (z. B. helminer.home.arpa). Bei der nächsten Aktion werden
+  die beiden gespeicherten Namen, der individuelle .local-Name und die aktuelle
+  IPv4-Adresse ins Gerätezertifikat aufgenommen.
+• Unter „Lokaler Zugriff“ die Aktion „Neues Gerätezertifikat erstellen“ mit der
+  OLED-PIN bestätigen. Das Gerät erzeugt individuelle EC-Schlüssel und eine
+  eigene Stamm-CA. Ihr Signierschlüssel wird nach dem Ausstellen verworfen.
+• Das öffentliche Stammzertifikat über den eingeblendeten Link herunterladen.
+  Unter Windows „HTTPS-Vertrauen.cmd“ öffnen und die heruntergeladene CRT-Datei
+  auswählen. Auf der OLED-Seite „Heimnetz-IP“ die 16 Hexzeichen hinter „CA“
+  ablesen. Der Assistent prüft die Kennung, bevor du das Vertrauen für dein
+  Windows-Konto bestätigst. Dies ist einmal pro Client bzw. je neuer CA nötig.
+  Ein bereits verwendetes Stammzertifikat lässt sich als öffentliche CRT-Datei
+  auch auf einen weiteren eigenen Client kopieren.
+• Nun „Geräte-HTTPS einschalten“ mit PIN speichern. Nach dem Neustart die
+  https://-Adresse öffnen. In diesem Modus lauscht das Dashboard auf 443.
+  Pool, Wallet, WLAN und Layout-Funktionen sind weiterhin verfügbar. Browser
+  behandeln HTTP und HTTPS als unterschiedliche Websites; ihre Layouts sind
+  getrennt. Browser mit eigenem Zertifikatsspeicher benötigen ggf. einen Import.
+• Bei wechselnder DHCP-IP den .local-Namen oder einen im Zertifikat enthaltenen
+  DNS-Namen verwenden. Eine DHCP-Reservierung erleichtert den Zugriff per IP.
+  Bei einem neuen, noch nicht enthaltenen Namen eine neue Identität erzeugen
+  und das neue Stammzertifikat vertrauen. Das Zertifikat endet am 31.12.2035.
+  Ein bestehender Caddy-Proxy mit öffentlicher Domain ist weiterhin optional.
+• Für ein Webpasswort direkt im Geräte-HTTPS „Webpasswort setzen oder entfernen“
+  auswählen. Benutzername: helminer. 12 bis 96 UTF-8-Bytes. Die Geräte-PIN ist
+  zum Setzen, Ändern oder Entfernen erforderlich. Der Browser fragt das Passwort
+  auch für die Daten-APIs ab. Zum Entfernen das Passwortfeld leer lassen.
+• Falls du ausgesperrt bist: Miner per USB anschließen, seriellen Monitor
+  schließen und „Webzugang-retten.cmd“ ausführen. COM-Port und aktuelle
+  OLED-PIN bestätigen. Nach dem Neustart läuft das Dashboard wieder über HTTP
+  ohne Webpasswort. Andere Einstellungen und Share-Gesamtstand bleiben erhalten.
+
+Anzeige und Strom
+
+„Übersicht anpassen“ blendet Kacheln ein und aus und verschiebt sie per Pfeil.
+Im großen Diagramm unter „Messreihen auswählen“ beliebig viele Werte anhaken.
+Eine Reihe verwendet ihre eigene Einheit. Beim Vergleich mehrerer Einheiten
+zeigt jede Kurve ihre relative Lage zwischen Minimum und Maximum im Zeitfenster.
+Die Legende enthält die tatsächlichen Werte und Einheiten. Die Auswahl wird
+lokal pro Browser und Adresse gespeichert.
+
+„Bestätigte Shares gesamt“ schreibt jede vom Pool bestätigte Einsendung in den
+Gerätespeicher. „Seit Start“ beginnt bei jedem Neustart neu. Der Gesamtzähler
+beginnt mit der ersten Bestätigung unter HelMiner 10. Alte Firmware hat diese
+Historie nicht gespeichert. Ein Werksreset oder eine vollständige
+Erstinstallation löscht den Gesamtstand. Speicherfehler erscheinen im Audit.
+
+Das unveränderte Heltec meldet VBAT in Volt. Das ist die Spannung am
+Akkuanschluss. USB-Strom, Ladezustand und Leistung sind daraus nicht ableitbar.
+Für direkt gemessene Ampere und Watt unterstützt der Miner einen optionalen
+INA226 mit dokumentiertem 0,100-Ω- oder 0,010-Ω-Shunt. SDA = GPIO4, SCL = GPIO5,
+I²C-Adresse 0x40, I²C-Pullups auf 3,3 V, gemeinsamer GND. Der Shunt muss im
+zu messenden Kleinspannungs-Versorgungspfad liegen und VBUS des Sensors dessen
+Spannung erfassen. Das bloße Anschließen der I²C-Leitungen misst den
+Versorgungsstrom des Miners nicht. Nur den tatsächlich verbauten Shunt auswählen:
+R100 = 0,100 Ω; R010 = 0,010 Ω. Einstellungen → Lokaler Zugriff → Direkte
+Strommessung konfigurieren. Die Pins werden erst bei Aktivierung belegt.
+Die Firmware prüft den INA226-Hersteller-/Chip-Identifier und erwartet den
+kontinuierlichen Bus- und Shunt-Messmodus (Werkseinstellung). Der 10-s-Verlauf
+wird auf dem Miner gesammelt. Fehlende Daten erscheinen als Lücke; gemessene
+0 W bzw. 0 A werden als Null angezeigt. Bei der separaten Proxy-Installation
+mit bereits vorhandener Messsteckdose kann deren Netzseiten-Messung wie in
+Version 9.2 weitergenutzt werden, wenn der INA226 deaktiviert ist.
+
+Swarm
+
+Alle beteiligten Geräte auf HelMiner 10 aktualisieren und ins gleiche IPv4-LAN
+bringen. Swarm öffnen. Im offenen Modus senden die Miner alle sieben Sekunden
+Gerätekennung, Erreichbarkeit per HTTP/HTTPS und Hashrate per lokalem
+UDP-Broadcast auf Port 42473. Client-Isolation im WLAN kann die Erkennung
+verhindern. Ein Gerät verwaltet bis zu 24 Nachbarn zusätzlich zu sich selbst.
+Die Summe berücksichtigt nur Meldungen der letzten 30 Sekunden. Das Diagramm
+zeigt die beobachtete Gruppenleistung während der Browseransicht. Für offene
+Meldungen ist die angezeigte Identität eine Selbstauskunft des Geräts.
+
+Für eine geschlossene Gruppe:
+1. Am Leitgerät „Neuen Code … erzeugen“, den Code kopieren, Rolle Leitgerät
+   und Geräte-PIN speichern. Den Gruppencode wie einen Zugangsschlüssel behandeln.
+2. Bei jedem weiteren Miner Rolle „Mitglied“ wählen, denselben Code einfügen
+   und mit dessen eigener PIN speichern. Für die Kopplung Geräte-HTTPS verwenden.
+3. Alle Mitglieder teilen verschlüsselte Statusmeldungen inklusive Poolhost.
+   Das Leitgerät verteilt OLED-Programme, Texte und Helligkeit. Für die
+   Übernahme prüfen die Mitglieder die Leitgerätekennung und die Aktualität
+   der Nachricht. Dazu brauchen die Uhren eine gültige NTP-Zeit.
+   Die Übernahme läuft danach auch bei geschlossenem Browser. Wallet, Pool-
+   Zugangsdaten, TLS-Schlüssel und Webpasswörter werden nicht verteilt.
+   Der Gruppenschlüssel gilt für alle Mitglieder: nur eigene, vertrauenswürdige
+   Geräte koppeln. Nach einer Codeänderung jedes Mitglied neu koppeln.
+4. Die Betriebsart „Swarm aus“ beendet die Teilnahme. Bei aktivem Webpasswort
+   sind offene Meldungen abgeschaltet; für Telemetrie eine geschlossene Gruppe
+   einrichten. Für das Swarm-Dashboard gelten Passwort und PIN des jeweiligen
+   Geräts.
+
+Whitepaper Bitcoin
+
+Nach „Open Source“ öffnet „Whitepaper Bitcoin“ die englische Textfassung lokal
+auf dem Miner. Alle Abschnitte, Formeln, Rechenbeispiel und Referenzen sind
+enthalten. Das Original-PDF enthält zusätzlich die Abbildungen. Text und Lizenz
+stammen aus Mastering Bitcoin, Appendix A, Git-Blob
+6ec5d5062fd9a0c3e263d23d3b59b305dc572d76. Der Copyright- und MIT-Lizenztext
+stehen auch am Ende der lokalen Fassung.
+https://github.com/bitcoinbook/bitcoinbook/blob/develop/appa_whitepaper.adoc
+https://bitcoin.org/bitcoin.pdf

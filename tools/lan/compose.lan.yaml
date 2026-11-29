@@ -1,0 +1,18 @@
+services:
+  https:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      MINER_FQDN: "${MINER_FQDN:?HTTPS-Hostname setzen}"
+      MINER_IP: "${MINER_IP:?IPv4-Adresse des Heltec setzen}"
+    ports:
+      - "${PROXY_LAN_IP:?IPv4-Adresse der VM setzen}:443:443"
+      - "${PROXY_LAN_IP:?IPv4-Adresse der VM setzen}:80:80"
+    volumes:
+      - ./Caddyfile.lan:/etc/caddy/Caddyfile:ro
+      - ./meter.caddy:/etc/caddy/meter.caddy:ro
+      - caddy-lan-data:/data
+      - caddy-lan-config:/config
+volumes:
+  caddy-lan-data:
+  caddy-lan-config:

@@ -1,0 +1,18 @@
+services:
+  https:
+    build:
+      context: .
+      dockerfile: Containerfile
+    restart: unless-stopped
+    env_file: proxy.env
+    ports:
+      - "${PROXY_LAN_IP:?LAN-IP des Proxys setzen}:443:443"
+      - "${PROXY_LAN_IP:?LAN-IP des Proxys setzen}:80:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./meter.caddy:/etc/caddy/meter.caddy:ro
+      - caddy-data:/data
+      - caddy-config:/config
+volumes:
+  caddy-data:
+  caddy-config:
