@@ -30,3 +30,9 @@ Im Geräte-Dashboard die JSON-Antwort von `/api/stats` als Datei speichern. Unte
 Das Farbschema folgt zunächst dem Betriebssystem. Die Auswahl im Seitenkopf wird im Browser gespeichert. Der BTC/EUR-Kurs stammt wie auf dem Gerät vom öffentlichen Bitstamp-Ticker. Der Zeitstempel bezeichnet den Kursstand der Börse.
 
 Das Produktbild zeigt das Heltec WiFi LoRa 32 V4. Bild © Heltec Automation, [Datenblatt V4.2.0, Titelseite](https://resource.heltec.cn/download/WiFi_LoRa_32_V4/datasheet/WiFi_LoRa_32_V4.2.0.pdf). Der Bildnachweis steht auch unter der Abbildung.
+
+## Unterseiten und Shop
+
+Die Hauptnavigation führt zur Minerübersicht, zum Shop und zur Dokumentation. Inhalte unter `web/pages/` werden beim Build als eigenständige HTML-Dateien ausgegeben. Header, Fußzeile und Farbwahl stammen von der Startseite. Der Shop führt geplante physische Artikel und einen direkt herunterladbaren Logo-Sticker. Die physischen Artikel haben derzeit keine veröffentlichten Preise oder Bestellmöglichkeit.
+
+Für den Verkaufsstart kann in `shop.json` beim betreffenden Artikel `null` durch ein Objekt mit `priceCents` (positiver ganzzahliger Eurocentbetrag) und `checkoutUrl` (HTTPS-Adresse des tatsächlich eingerichteten Angebots) ersetzt werden. Vor Veröffentlichung Beschreibung, Lieferumfang und Preis mit dem verlinkten Angebot abgleichen. Nach dem Build führt „Zum Angebot“ zum Bestellweg des Händlers. Rücksetzen auf `null` deaktiviert den Bestelllink.

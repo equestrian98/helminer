@@ -1,0 +1,43 @@
+<h1>Swarm einrichten</h1>
+<p class="lead">
+  Im Swarm kann ein HelMiner die Hashrate von bis zu 24 Nachbargeräten und seine
+  eigene Leistung gemeinsam anzeigen.
+</p>
+<div class="reading">
+  <h2>Geräte im Heimnetz finden</h2>
+  <p>
+    Bring die Miner mit HelMiner 10 ins gleiche IPv4-LAN und öffne
+    <strong>Swarm</strong> im lokalen Dashboard. Im offenen Modus melden die
+    Geräte ihre Hashrate alle sieben Sekunden über UDP-Port 42473. Die Summe
+    verwendet Meldungen aus den letzten 30 Sekunden.
+  </p>
+  <h2>Anzeigeeinstellungen verteilen</h2>
+  <ol>
+    <li>
+      Aktiviere für die Kopplung Geräte-HTTPS. Erzeuge auf dem ersten Miner
+      einen Gruppencode, wähle <strong>Leitgerät</strong> und speichere mit
+      seiner OLED-PIN.
+    </li>
+    <li>
+      Wähle auf den weiteren Geräten <strong>Mitglied</strong>. Trage denselben
+      Gruppencode ein und bestätige mit der jeweiligen Geräte-PIN.
+    </li>
+    <li>
+      Stelle auf dem Leitgerät OLED-Programme, Texte und Helligkeit ein. Für die
+      Übernahme benötigen die Mitglieder eine gültige NTP-Zeit. Wallet und
+      Poolzugang werden auf jedem Miner separat verwaltet.
+    </li>
+  </ol>
+  <h2>Ein Miner fehlt</h2>
+  <p>
+    Prüfe, ob beide Geräte im selben LAN sind und die WLAN-Client-Isolation
+    ausgeschaltet ist. Bei aktivem Webpasswort ist eine geschlossene Gruppe
+    erforderlich. Nach einem Wechsel des Gruppencodes müssen die Mitglieder
+    erneut gekoppelt werden.
+  </p>
+  <a
+    class="secondary"
+    href="https://github.com/equestrian98/helminer/blob/main/docs/HelMiner-10.txt"
+    >Vollständiges Gerätehandbuch</a
+  >
+</div>

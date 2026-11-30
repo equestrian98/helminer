@@ -1,0 +1,45 @@
+<h1>Pool, Shares und OLED</h1>
+<p class="lead">
+  Dein lokales Dashboard zeigt, was der ESP32 berechnet und welche Arbeit der
+  Pool annimmt.
+</p>
+<div class="reading">
+  <h2>Pool oder Worker wechseln</h2>
+  <p>
+    Öffne im Geräte-Dashboard <strong>Pool</strong> und wähle Solo-Mining oder
+    gemeinschaftliches Pool-Mining. Trage Host, Port und den vom Pool erwarteten
+    Wallet- oder Workernamen ein. Der Pool muss Bitcoin SHA-256d über Stratum
+    V1/TCP unterstützen. Lies die sechsstellige Web-PIN am OLED ab und bestätige
+    das Aktivieren. Dabei startet der Miner neu.
+  </p>
+  <h2>Shares richtig lesen</h2>
+  <dl class="term-list">
+    <dt>Lokal gefunden</dt>
+    <dd>Der Miner hat einen Share-Kandidaten berechnet.</dd>
+    <dt>Bestätigt seit Start</dt>
+    <dd>
+      Der Pool hat diese Einsendungen seit dem letzten Neustart angenommen.
+    </dd>
+    <dt>Bestätigt gesamt</dt>
+    <dd>
+      Der gespeicherte Zähler bleibt bei einem normalen Neustart erhalten. Eine
+      vollständige Erstinstallation löscht ihn.
+    </dd>
+  </dl>
+  <h2>OLED-Programme einstellen</h2>
+  <p>
+    Wähle im Geräte-Dashboard die Seiten für den automatischen Durchlauf und
+    lege Reihenfolge, Dauer und eigene Texte fest. Vom Durchlauf aus führt ein
+    kurzer Druck auf PRG zur Web-PIN. Die Helligkeit findest du in den
+    Geräteeinstellungen.
+  </p>
+  <h2>Verlauf auswerten</h2>
+  <p>
+    Speichere die Antwort von <code>/api/stats</code> an der Adresse deines
+    Miners als JSON-Datei. Unter <a href="./#zahlen">Statistik</a> kannst du die
+    Datei lokal im Browser öffnen. Die Messpunkte liegen zehn Sekunden
+    auseinander. Strom und Leistung setzen eine konfigurierte Messquelle voraus.
+    Das Board selbst meldet die Spannung am Akkuanschluss.
+  </p>
+  <a class="secondary" href="./swarm.html">Mehrere Miner verbinden</a>
+</div>

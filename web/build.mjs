@@ -1,3 +1,4 @@
+import { buildPages } from './pages.mjs';
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -97,3 +98,5 @@ await writeFile(
     pixels +
     '"/></svg>',
 );
+
+await buildPages();

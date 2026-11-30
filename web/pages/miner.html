@@ -1,0 +1,90 @@
+<div class="catalog-hero">
+  <div>
+    <p class="kicker"><span class="line"></span> Bitcoin-Miner</p>
+    <h1>Unsere <em>HelMiner.</em></h1>
+    <p class="lead">
+      Ein Heltec-Board, ein OLED und offene Firmware. Wähle das Profil für deine
+      Hardware oder sieh dir den geplanten Fertigminer an.
+    </p>
+    <div class="actions">
+      <a class="button" href="./#flasher">Eigenes Board flashen</a
+      ><a class="secondary" href="./shop.html#fertigminer">Zum Fertigminer</a>
+    </div>
+  </div>
+  <figure class="specimen">
+    <div class="plate-head">
+      <span>Heltec WiFi LoRa 32</span><strong>V4</strong>
+    </div>
+    <div class="product-stage">
+      <img
+        src="./heltec-v4.jpg"
+        alt="Heltec V4 mit OLED und USB-C"
+        width="800"
+        height="800"
+      />
+    </div>
+    <figcaption>
+      <span>Hardwarebasis für HelMiner</span
+      ><a
+        href="https://resource.heltec.cn/download/WiFi_LoRa_32_V4/datasheet/WiFi_LoRa_32_V4.2.0.pdf"
+        >Bild: Heltec Automation</a
+      >
+    </figcaption>
+  </figure>
+</div>
+<section class="sub-section">
+  <h2>Welches Profil passt?</h2>
+  <p>
+    Der Webflasher liest Chip und Speicher per USB aus. Vergleiche seine Auswahl
+    mit dem Platinenaufdruck, bevor du den Schreibvorgang bestätigst.
+  </p>
+  <div class="compare">
+    <table>
+      <thead>
+        <tr>
+          <th>Platine</th>
+          <th>Chip</th>
+          <th>Flash</th>
+          <th>Profil</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Heltec V4</th>
+          <td>ESP32-S3R2</td>
+          <td>16 MiB</td>
+          <td>V4 · R2</td>
+        </tr>
+        <tr>
+          <th>Heltec V4</th>
+          <td>ESP32-S3R8</td>
+          <td>16 MiB</td>
+          <td>V4 · R8</td>
+        </tr>
+        <tr>
+          <th>Heltec V3.2</th>
+          <td>ESP32-S3FN8</td>
+          <td>8 MiB</td>
+          <td>V3.2 · FN8</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="footnote">
+    Für V3.2 ist ein Firmware-Image verfügbar. Der dokumentierte Starttest auf
+    dieser Hardware steht noch aus.
+  </p>
+</section>
+<section class="sub-section">
+  <h2>Was rechnet der Miner?</h2>
+  <p>
+    Der ESP32-S3 berechnet SHA-256d für Bitcoin-Blockvorlagen und übermittelt
+    passende Shares per Stratum V1 an den konfigurierten Pool. Das OLED zeigt
+    die lokale Hashrate. Im Dashboard siehst du zusätzlich, wie viele Shares der
+    Pool bestätigt hat.
+  </p>
+  <div class="actions">
+    <a class="secondary" href="./betrieb.html">Messwerte verstehen</a
+    ><a class="secondary" href="./#downloads">Firmware-Images</a>
+  </div>
+</section>

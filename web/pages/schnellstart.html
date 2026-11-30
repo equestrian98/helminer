@@ -1,0 +1,47 @@
+<h1>Der erste Start</h1>
+<p class="lead">
+  Du brauchst dein Heltec-Board, ein USB-Datenkabel und für den Webflasher einen
+  Desktop-Browser mit Web Serial, etwa Chrome oder Edge.
+</p>
+<div class="reading">
+  <h2>Firmware installieren</h2>
+  <ol>
+    <li>
+      Schließe serielle Monitore und verbinde das Board per USB. Öffne den
+      <a href="./#flasher">Webflasher</a> und wähle
+      <strong>Gerät verbinden</strong>.
+    </li>
+    <li>
+      Wähle den USB-Port und vergleiche das erkannte Profil mit der Platine. Bei
+      einer bestehenden HelMiner-Installation wähle <strong>Update</strong>.
+      Dabei prüft der Flasher zuerst die Partitionstabelle.
+    </li>
+    <li>
+      Für ein neues Board wähle <strong>Erstinstallation</strong>. Diese löscht
+      den gesamten Flash einschließlich WLAN, Wallet-Einstellungen und
+      bisherigen Shares. Bestätige das Schreiben und warte auf die Verifikation.
+    </li>
+  </ol>
+  <h2>WLAN und Dashboard öffnen</h2>
+  <ol>
+    <li>
+      Nach einer Erstinstallation mit <code>NerdMinerAP</code> verbinden. Das
+      WLAN-Passwort lautet <code>MineYourCoins</code>. Öffne
+      <code>192.168.4.1</code> und trage Heim-WLAN und Pool ein.
+    </li>
+    <li>
+      Wechsle mit dem Rechner oder Handy zurück ins Heimnetz. Öffne die
+      IP-Adresse, die das OLED auf der Seite
+      <strong>Heimnetz-IP</strong> anzeigt. Alternativ nutze den individuellen
+      <code>.local</code>-Namen, wenn dein Netzwerk mDNS unterstützt.
+    </li>
+  </ol>
+  <h2>Der Port fehlt oder das OLED bleibt dunkel</h2>
+  <p>
+    Prüfe zuerst Datenkabel und Portbelegung. Um den Bootloader zu öffnen, halte
+    PRG gedrückt, drücke kurz RST und lasse PRG los. Verbinde den Flasher
+    erneut. Zum regulären Start nach dem Schreiben PRG loslassen und nur RST
+    kurz drücken.
+  </p>
+  <a class="button" href="./betrieb.html">Pool und Anzeige einrichten</a>
+</div>
