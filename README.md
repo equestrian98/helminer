@@ -2,6 +2,8 @@
 
 Bitcoin-Mining-Firmware für das integrierte OLED des Heltec WiFi LoRa 32. Diese Quellen entsprechen dem HelMiner-10-Teststand. Der ESP32-S3 berechnet SHA-256d und verbindet sich per Stratum V1 mit dem konfigurierten Pool. Das lokale Dashboard zeigt Hashrate, bestätigte Shares und Gerätewerte. Mehrere Geräte können ihre Hashraten in einem Swarm zusammenführen.
 
+[Webflasher öffnen](https://helminer-usb.equestrian.chatgpt.site) · [Projektseite selbst hosten](web/README.md)
+
 ## Unterstützte Buildprofile
 
 | Board | PlatformIO-Umgebung | Flash |
@@ -49,7 +51,7 @@ Ein Werksimage überschreibt vorhandene Geräteeinstellungen. Vor einem Update m
 - **Bedienung** erläutert die [HelMiner-10-Anleitung](docs/HelMiner-10.txt). Die dort genannten Windows-Starter beziehen sich auf das gepackte USB-Testpaket.
 - **Windows-Werkzeuge** liegen als Skriptquellen unter [tools/windows](tools/windows). Die Prüfsummen im bisherigen Updater gehören zu den Images des HelMiner-10-Testpakets. Für neue Releases werden Firmware, Werkzeug und passende Prüfsummen gemeinsam paketiert.
 - **Optionale LAN-Dienste** liegen unter [tools/lan](tools/lan). Für Geräte-HTTPS und Swarm genügt die Firmware.
-- **Linux-Flasher, Webflasher und Firmware-Einzeldownloads** werden im [Releaseplan](https://github.com/equestrian98/helminer/issues/1) verfolgt.
+- **Eigenständige USB-Installationspakete für Linux und Windows** werden im [Releaseplan](https://github.com/equestrian98/helminer/issues/1) verfolgt.
 
 ## Herkunft und Lizenzen
 

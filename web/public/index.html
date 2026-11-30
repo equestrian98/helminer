@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f4f4ed" />
+    <meta
+      name="description"
+      content="HelMiner ist offene Bitcoin-Mining-Firmware für den Heltec WiFi LoRa 32. Installiere sie direkt per USB und behalte deine Mining-Daten im eigenen Netzwerk."
+    />
+    <title>HelMiner · Firmware &amp; Webflasher</title>
+    <link rel="icon" href="./logo.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./js/site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#flasher">Zum Webflasher</a>
+    <header>
+      <div class="wrap nav">
+        <a href="#start" class="brand"><img src="logo.svg" alt="" />HelMiner</a>
+        <nav aria-label="Hauptnavigation">
+          <a href="#flasher">Webflasher</a><a href="#zahlen">Projektzahlen</a
+          ><a href="#hilfe">Hilfe</a
+          ><a class="gh" href="https://github.com/equestrian98/helminer"
+            >GitHub</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="start">
+      <section class="wrap hero">
+        <div class="intro">
+          <p class="kicker">
+            <span class="line"></span> OPEN-SOURCE-FIRMWARE / ESP32-S3
+          </p>
+          <h1>Bitcoin-Mining<br />auf dem <em>Heltec.</em></h1>
+          <p class="lead">
+            Dein Board rechnet. Das OLED zeigt, was passiert. Mit HelMiner
+            verfolgst du Hashrate, Shares und deinen Swarm direkt im eigenen
+            Netzwerk.
+          </p>
+          <div class="actions">
+            <a class="button" href="#flasher">Webflasher öffnen</a
+            ><a
+              class="secondary"
+              href="https://github.com/equestrian98/helminer#selbst-bauen"
+              >Selbst bauen</a
+            >
+          </div>
+        </div>
+        <figure class="specimen">
+          <div class="figurebar">
+            <span>HELTEC / WIFI LORA 32</span><span>OLED-VORSCHAU</span>
+          </div>
+          <div class="stage">
+            <div class="board" aria-hidden="true">
+              <i class="hole tl"></i><i class="hole tr"></i
+              ><i class="hole bl"></i><i class="hole br"></i>
+              <div class="pins p1"></div>
+              <div class="pins p2"></div>
+              <div class="usb"></div>
+              <span class="boardprint">HelMiner · S3</span>
+              <div class="oled">
+                <img src="logo.svg" alt="" /><b id="screen-value">HelMiner</b
+                ><small id="screen-label">FIRMWARE 10</small>
+              </div>
+            </div>
+          </div>
+          <figcaption>
+            <span id="screen-caption">Startlogo</span>
+            <div role="group" aria-label="OLED-Vorschau">
+              <button type="button" data-screen="logo" aria-pressed="true">
+                Logo</button
+              ><button type="button" data-screen="clock" aria-pressed="false">
+                Uhr
+              </button>
+            </div>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="dark" id="flasher">
+        <div class="wrap flashgrid">
+          <div class="flashintro">
+            <p class="kicker"><span class="line"></span> INSTALLATION / USB</p>
+            <h2>Webflasher</h2>
+            <p>
+              Heltec per USB-Datenkabel anschließen, Board prüfen und Firmware
+              aufspielen.
+            </p>
+            <div class="specrows">
+              <div><span>Firmware</span><strong>HelMiner 10</strong></div>
+              <div>
+                <span>Boards</span><strong>V4 R2 · V4 R8 · V3.2 FN8</strong>
+              </div>
+              <div><span>Schnittstelle</span><strong>Web Serial</strong></div>
+            </div>
+            <a href="#downloads" class="textlink">Firmware einzeln laden</a>
+          </div>
+          <div class="console">
+            <div class="consolehead">
+              <span class="porticon" aria-hidden="true">⌁</span>
+              <h3>USB-Installation</h3>
+              <span class="state" id="state">Getrennt</span>
+            </div>
+            <label for="board">Heltec-Board</label
+            ><select id="board">
+              <option value="auto">Variante automatisch erkennen</option>
+              <option value="r2">Heltec V4 · R2</option>
+              <option value="r8">Heltec V4 · R8</option>
+              <option value="fn8">Heltec V3.2 · FN8</option>
+            </select>
+            <fieldset>
+              <legend>Installationsart</legend>
+              <label class="choice"
+                ><input type="radio" name="mode" value="update" checked /><span
+                  ><b>Update</b
+                  ><small>Vorhandenen HelMiner aktualisieren</small></span
+                ></label
+              ><label class="choice"
+                ><input type="radio" name="mode" value="factory" /><span
+                  ><b>Erstinstallation</b
+                  ><small>Gerätespeicher vollständig löschen</small></span
+                ></label
+              >
+            </fieldset>
+            <label class="confirm" id="confirm-row" hidden
+              ><input type="checkbox" id="confirm" /><span
+                id="confirm-text"
+              ></span
+            ></label>
+            <p id="status" role="status">
+              Beim Verbinden werden Chip und Speicher gelesen.
+            </p>
+            <progress
+              id="progress"
+              max="100"
+              value="0"
+              hidden
+              aria-label="Schreibfortschritt"
+            ></progress>
+            <div class="actions">
+              <button id="connect" class="button hot" disabled>
+                Gerät verbinden</button
+              ><button id="write" class="button hot" hidden disabled>
+                Firmware schreiben</button
+              ><button id="disconnect" class="quiet" hidden>Trennen</button>
+            </div>
+            <details id="logbox" hidden>
+              <summary>USB-Protokoll</summary>
+              <pre id="log" tabindex="0"></pre>
+            </details>
+            <noscript
+              >Für die USB-Installation bitte JavaScript einschalten.</noscript
+            >
+          </div>
+        </div>
+      </section>
+      <section id="zahlen" class="wrap section">
+        <div class="sectionhead">
+          <div>
+            <p class="kicker"><span class="line"></span> REPOSITORY / GITHUB</p>
+            <h2>Projektzahlen</h2>
+          </div>
+          <button class="secondary" id="refresh">Aktualisieren</button>
+        </div>
+        <div class="stats">
+          <div><span>Stars</span><b id="stars">–</b></div>
+          <div><span>Forks</span><b id="forks">–</b></div>
+          <div><span>Letzter Push</span><b class="date" id="pushed">–</b></div>
+          <div><span>Boardprofile</span><b>3</b></div>
+        </div>
+        <p class="footnote" id="stats-note" role="status">
+          Quelle: öffentliches GitHub-Repository. Mining-Messwerte findest du im
+          lokalen Geräte-Dashboard.
+        </p>
+        <details class="snapshot">
+          <summary>Eigene Mining-Statistik ansehen</summary>
+          <p>
+            Öffne im lokalen Miner-Dashboard den Pfad
+            <code>/api/stats</code> und speichere die Antwort als JSON-Datei.
+            Hier kannst du die Messreihe im Browser auswerten. Die Datei bleibt
+            auf deinem Rechner.
+          </p>
+          <label
+            >Statistikdatei
+            <input
+              id="snapshot-file"
+              type="file"
+              accept=".json,application/json"
+          /></label>
+          <p id="snapshot-status" role="status"></p>
+          <div id="snapshot-view" hidden>
+            <div class="stats">
+              <div><span>Hashrate</span><b id="snap-rate"></b></div>
+              <div><span>Shares seit Start</span><b id="snap-ok"></b></div>
+              <div><span>Shares gesamt</span><b id="snap-total"></b></div>
+              <div><span>Chiptemperatur</span><b id="snap-temp"></b></div>
+            </div>
+            <label
+              >Messreihe
+              <select id="measure">
+                <option value="0">Hashrate (kH/s)</option>
+                <option value="1">Chiptemperatur (°C)</option>
+                <option value="8">Leistung (W)</option>
+              </select></label
+            >
+            <canvas
+              id="trend"
+              width="900"
+              height="190"
+              aria-label="Verlauf der ausgewählten Messreihe"
+            ></canvas>
+            <p class="footnote" id="chart-summary"></p>
+          </div>
+        </details>
+      </section>
+      <section id="downloads" class="wrap section">
+        <p class="kicker"><span class="line"></span> FIRMWARE / BINÄRDATEIEN</p>
+        <h2>Firmware-Downloads</h2>
+        <p>
+          Vollständige Images für die Erstinstallation ab Adresse
+          <code>0x0</code>.
+        </p>
+        <div id="files" class="files"></div>
+        <p class="footnote">
+          <a href="./firmware/SHA256SUMS">SHA-256-Prüfsummen</a> ·
+          <a id="source" href="https://github.com/equestrian98/helminer"
+            >Firmware-Quellstand</a
+          >
+        </p>
+      </section>
+      <section id="hilfe" class="wrap section help">
+        <div>
+          <p class="kicker"><span class="line"></span> DOKUMENTATION</p>
+          <h2>Starthilfe</h2>
+        </div>
+        <div>
+          <details>
+            <summary>Welcher Browser funktioniert?</summary>
+            <p>
+              Öffne die HTTPS-Seite direkt in Chrome oder Edge am Desktop. Der
+              Flasher benötigt Zugriff auf einen seriellen USB-Port. Die
+              Binärdateien kannst du auch separat herunterladen.
+            </p>
+          </details>
+          <details>
+            <summary>Mein Heltec erscheint nicht in der Portliste.</summary>
+            <p>
+              Verwende ein USB-Datenkabel und schließe serielle Monitore. Unter
+              Linux braucht dein Benutzer Zugriff auf den Geräteport. Für den
+              Bootloader PRG gedrückt halten, kurz RST drücken, PRG loslassen
+              und erneut verbinden.
+            </p>
+          </details>
+          <details>
+            <summary>Bleiben WLAN, Wallet und Shares erhalten?</summary>
+            <p>
+              Beim Update prüft HelMiner die Partitionstabelle und schreibt nur
+              die Anwendung. Eine Erstinstallation löscht den Flash
+              einschließlich WLAN, Pool, Wallet-Einstellungen und Share-Zähler.
+            </p>
+          </details>
+          <details>
+            <summary>Wie komme ich nach dem Flashen ins Dashboard?</summary>
+            <p>
+              Nach einer Erstinstallation mit dem WLAN
+              <code>NerdMinerAP</code> verbinden (Passwort
+              <code>MineYourCoins</code>) und <code>192.168.4.1</code> öffnen.
+              Heim-WLAN und Pool eintragen. Danach die Heimnetz-IP vom OLED
+              aufrufen. Für Änderungen die sechsstellige PIN auf der OLED-Seite
+              „Web-PIN“ ablesen.
+            </p>
+          </details>
+          <details>
+            <summary>Wo finde ich die Quellen und Lizenzen?</summary>
+            <p>
+              HelMiner basiert auf
+              <a href="https://github.com/BitMaker-hub/NerdMiner_v2"
+                >NerdMiner v2</a
+              >. Die
+              <a href="https://github.com/equestrian98/helminer"
+                >Firmware und der Webflasher</a
+              >
+              sind quelloffen. Für die USB-Kommunikation verwenden wir
+              Espressifs <a href="./licenses/esptool-js.txt">esptool-js</a>.
+              Weitere Hinweise stehen im
+              <a
+                href="https://github.com/equestrian98/helminer#herkunft-und-lizenzen"
+                >Repository</a
+              >.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="#start"><img src="logo.svg" alt="" />HelMiner</a
+        ><a href="https://github.com/equestrian98/helminer/issues"
+          >Fehler melden</a
+        ><a href="https://github.com/equestrian98/helminer">GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>
