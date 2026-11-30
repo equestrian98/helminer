@@ -24,3 +24,9 @@ Die automatischen Tests prüfen die drei Varianten und beide Schreibpfade mit ei
 ## Mining-Statistik
 
 Im Geräte-Dashboard die JSON-Antwort von `/api/stats` als Datei speichern. Unter **Projektzahlen → Eigene Mining-Statistik ansehen** lässt sich die Datei lokal öffnen. Der Verlauf verwendet die Zehnsekunden-Messpunkte der Firmware. Leistung wird nur bei vorhandenen Wattwerten dargestellt.
+
+## Darstellung und Bildnachweis
+
+Das Farbschema folgt zunächst dem Betriebssystem. Die Auswahl im Seitenkopf wird im Browser gespeichert. Der BTC/EUR-Kurs stammt wie auf dem Gerät vom öffentlichen Bitstamp-Ticker. Der Zeitstempel bezeichnet den Kursstand der Börse.
+
+Das Produktbild zeigt das Heltec WiFi LoRa 32 V4. Bild © Heltec Automation, [Datenblatt V4.2.0, Titelseite](https://resource.heltec.cn/download/WiFi_LoRa_32_V4/datasheet/WiFi_LoRa_32_V4.2.0.pdf). Der Bildnachweis steht auch unter der Abbildung.

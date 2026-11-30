@@ -3,7 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#f4f4ed" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <meta name="color-scheme" content="light dark" />
+    <script src="./theme.js"></script>
     <meta
       name="description"
       content="HelMiner ist offene Bitcoin-Mining-Firmware für den Heltec WiFi LoRa 32. Installiere sie direkt per USB und behalte deine Mining-Daten im eigenen Netzwerk."
@@ -19,64 +21,83 @@
       <div class="wrap nav">
         <a href="#start" class="brand"><img src="logo.svg" alt="" />HelMiner</a>
         <nav aria-label="Hauptnavigation">
-          <a href="#flasher">Webflasher</a><a href="#zahlen">Projektzahlen</a
-          ><a href="#hilfe">Hilfe</a
-          ><a class="gh" href="https://github.com/equestrian98/helminer"
-            >GitHub</a
-          >
+          <a href="#flasher">Webflasher</a><a href="#funktionen">Firmware</a
+          ><a href="#zahlen">Statistik</a><a href="#hilfe">Hilfe</a>
         </nav>
+        <div class="nav-tools">
+          <a href="https://github.com/equestrian98/helminer">GitHub</a>
+          <label class="theme-switch"
+            ><span aria-hidden="true">◐</span
+            ><select id="theme" aria-label="Farbschema">
+              <option value="system">System</option>
+              <option value="light">Hell</option>
+              <option value="dark">Dunkel</option>
+            </select></label
+          >
+        </div>
       </div>
     </header>
     <main id="start">
-      <section class="wrap hero">
-        <div class="intro">
-          <p class="kicker">
-            <span class="line"></span> OPEN-SOURCE-FIRMWARE / ESP32-S3
-          </p>
-          <h1>Bitcoin-Mining<br />auf dem <em>Heltec.</em></h1>
-          <p class="lead">
-            Dein Board rechnet. Das OLED zeigt, was passiert. Mit HelMiner
-            verfolgst du Hashrate, Shares und deinen Swarm direkt im eigenen
-            Netzwerk.
-          </p>
-          <div class="actions">
-            <a class="button" href="#flasher">Webflasher öffnen</a
-            ><a
-              class="secondary"
-              href="https://github.com/equestrian98/helminer#selbst-bauen"
-              >Selbst bauen</a
-            >
+      <section class="hero-shell">
+        <div class="wrap hero">
+          <div class="intro">
+            <p class="kicker">
+              <span class="line"></span> HelMiner 10
+              <span class="slash">/</span> Open-Source-Firmware
+            </p>
+            <h1>Bitcoin-Mining<br />auf dem <em>Heltec.</em></h1>
+            <p class="lead">
+              Verwandle deinen Heltec WiFi LoRa 32 in einen kleinen
+              Bitcoin-Miner. Sieh Hashrate und Shares auf dem OLED und verwalte
+              deine Miner im eigenen WLAN.
+            </p>
+            <div class="actions">
+              <a class="button" href="#flasher">Webflasher öffnen</a
+              ><a class="secondary" href="#downloads">Firmware laden</a>
+            </div>
+          </div>
+          <figure class="specimen">
+            <div class="plate-head">
+              <span>Heltec WiFi LoRa 32</span><strong>V4</strong>
+            </div>
+            <div class="product-stage">
+              <img
+                src="./heltec-v4.jpg"
+                width="800"
+                height="800"
+                fetchpriority="high"
+                alt="Heltec WiFi LoRa 32 V4 mit verschraubtem OLED, USB-C und den Tasten PRG und RST."
+              />
+            </div>
+            <figcaption>
+              <span>ESP32-S3</span><span>0,96″ OLED</span
+              ><a
+                href="https://resource.heltec.cn/download/WiFi_LoRa_32_V4/datasheet/WiFi_LoRa_32_V4.2.0.pdf"
+                >Bild: Heltec Automation</a
+              >
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="market wrap" aria-label="Bitcoin in Euro">
+        <div class="pair">
+          <span class="coin" aria-hidden="true">₿</span>
+          <div>
+            <h2>Bitcoin</h2>
+            <small>BTC / EUR</small>
           </div>
         </div>
-        <figure class="specimen">
-          <div class="figurebar">
-            <span>HELTEC / WIFI LORA 32</span><span>OLED-VORSCHAU</span>
-          </div>
-          <div class="stage">
-            <div class="board" aria-hidden="true">
-              <i class="hole tl"></i><i class="hole tr"></i
-              ><i class="hole bl"></i><i class="hole br"></i>
-              <div class="pins p1"></div>
-              <div class="pins p2"></div>
-              <div class="usb"></div>
-              <span class="boardprint">HelMiner · S3</span>
-              <div class="oled">
-                <img src="logo.svg" alt="" /><b id="screen-value">HelMiner</b
-                ><small id="screen-label">FIRMWARE 10</small>
-              </div>
-            </div>
-          </div>
-          <figcaption>
-            <span id="screen-caption">Startlogo</span>
-            <div role="group" aria-label="OLED-Vorschau">
-              <button type="button" data-screen="logo" aria-pressed="true">
-                Logo</button
-              ><button type="button" data-screen="clock" aria-pressed="false">
-                Uhr
-              </button>
-            </div>
-          </figcaption>
-        </figure>
+        <div><small>1 BTC in Euro</small><strong id="btc-last">–</strong></div>
+        <div>
+          <small>Änderung · 24 h</small><strong id="btc-change">–</strong>
+        </div>
+        <div>
+          <small>Hoch / Tief · 24 h</small><strong id="btc-range">–</strong>
+        </div>
+        <div class="market-source">
+          <a href="https://www.bitstamp.net/markets/btc/eur/">Bitstamp</a
+          ><small id="btc-status">Kurs wird geladen …</small>
+        </div>
       </section>
       <section class="dark" id="flasher">
         <div class="wrap flashgrid">
@@ -152,6 +173,70 @@
             <noscript
               >Für die USB-Installation bitte JavaScript einschalten.</noscript
             >
+          </div>
+        </div>
+      </section>
+      <section class="wrap section" id="funktionen">
+        <p class="kicker"><span class="line"></span> Auf dem Gerät</p>
+        <h2>Dein Miner im Betrieb</h2>
+        <div class="firmware-grid">
+          <div class="program-card">
+            <div class="program-head">
+              <h3>OLED-Programme</h3>
+              <span>Vorschau</span>
+            </div>
+            <div class="oled">
+              <img src="./logo.svg" alt="" /><b id="screen-value">HelMiner</b
+              ><small id="screen-label">FIRMWARE 10</small>
+            </div>
+            <div
+              class="program-buttons"
+              role="group"
+              aria-label="OLED-Vorschau"
+            >
+              <button data-screen="logo" aria-pressed="true">Logo</button
+              ><button data-screen="clock" aria-pressed="false">Uhr</button
+              ><button data-screen="btc" aria-pressed="false">BTC / EUR</button>
+            </div>
+            <p>
+              Reihenfolge, Anzeigedauer, Helligkeit und eigene Texte stellst du
+              im Geräte-Dashboard ein.
+            </p>
+          </div>
+          <div class="features">
+            <article>
+              <span class="feature-sign" aria-hidden="true">Σ</span>
+              <div>
+                <h3>Pool &amp; Shares</h3>
+                <p>
+                  Pool und Worker wechseln, bestätigte Shares seit dem Start und
+                  den Gesamtstand verfolgen. Abgelehnte Shares werden getrennt
+                  gezählt.
+                </p>
+              </div>
+            </article>
+            <article>
+              <span class="feature-sign" aria-hidden="true">⌘</span>
+              <div>
+                <h3>Swarm im Heimnetz</h3>
+                <p>
+                  Ein Miner zeigt bis zu 24 Nachbarn und ihre gemeinsame
+                  Hashrate. In einer gekoppelten Gruppe verteilt das Leitgerät
+                  OLED-Programme, Texte und Helligkeit.
+                </p>
+              </div>
+            </article>
+            <article>
+              <span class="feature-sign" aria-hidden="true">V</span>
+              <div>
+                <h3>Gerät &amp; Energie</h3>
+                <p>
+                  Das Dashboard zeigt Chiptemperatur, WLAN-Signal und Spannung
+                  am Akkuanschluss. Ein optionaler INA226 ergänzt Strom und
+                  Leistung.
+                </p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -298,7 +383,10 @@
         <a class="brand" href="#start"><img src="logo.svg" alt="" />HelMiner</a
         ><a href="https://github.com/equestrian98/helminer/issues"
           >Fehler melden</a
-        ><a href="https://github.com/equestrian98/helminer">GitHub</a>
+        ><a href="https://bitcoin.org/bitcoin.pdf">Bitcoin-Whitepaper</a
+        ><a href="https://github.com/equestrian98/helminer#selbst-bauen"
+          >Selbst bauen</a
+        >
       </div>
     </footer>
   </body>

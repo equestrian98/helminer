@@ -1,3 +1,4 @@
+import './market.js';
 import './snapshot.js';
 const byId = (id) => document.getElementById(id);
 const setStatus = (text) => {
@@ -5,29 +6,6 @@ const setStatus = (text) => {
 };
 const repo = 'https://github.com/equestrian98/helminer';
 const statsKey = 'helminer-project-stats-v1';
-let clock;
-for (const button of document.querySelectorAll('[data-screen]')) {
-  button.onclick = () => {
-    clearInterval(clock);
-    for (const other of document.querySelectorAll('[data-screen]'))
-      other.setAttribute('aria-pressed', String(other === button));
-    const isClock = button.dataset.screen === 'clock';
-    const draw = () => {
-      byId('screen-value').textContent = isClock
-        ? new Date().toLocaleTimeString('de-DE')
-        : 'HelMiner';
-    };
-    document.querySelector('.oled img').hidden = isClock;
-    byId('screen-label').textContent = isClock
-      ? 'LOKALE UHRZEIT'
-      : 'FIRMWARE 10';
-    byId('screen-caption').textContent = isClock
-      ? 'Uhrzeit im Browser'
-      : 'Startlogo';
-    draw();
-    if (isClock) clock = setInterval(draw, 1000);
-  };
-}
 function drawStats(data, info) {
   byId('stars').textContent = data.stargazers_count.toLocaleString('de-DE');
   byId('forks').textContent = data.forks_count.toLocaleString('de-DE');

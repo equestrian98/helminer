@@ -26,7 +26,8 @@ function plot() {
     pad = 15;
   const context = chart.getContext('2d');
   context.clearRect(0, 0, width, height);
-  context.strokeStyle = '#cbd4ca';
+  const palette = getComputedStyle(chart);
+  context.strokeStyle = palette.getPropertyValue('--line').trim();
   context.lineWidth = 1;
   for (const y of [pad, height / 2, height - pad]) {
     context.beginPath();
@@ -34,7 +35,9 @@ function plot() {
     context.lineTo(width, y);
     context.stroke();
   }
-  context.fillStyle = context.strokeStyle = '#a94622';
+  context.fillStyle = context.strokeStyle = palette
+    .getPropertyValue('--accent')
+    .trim();
   context.lineWidth = 2;
   let previous = null;
   values.forEach((value, i) => {
@@ -99,3 +102,7 @@ el('snapshot-file').onchange = async (event) => {
   }
 };
 el('measure').onchange = plot;
+
+window.addEventListener('helminer-theme', () => {
+  if (!el('snapshot-view').hidden) plot();
+});

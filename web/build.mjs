@@ -93,7 +93,7 @@ const pixels = bytes
   .join('');
 await writeFile(
   'dist/logo.svg',
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#fd7a40" d="' +
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#4287ed" d="' +
     pixels +
     '"/></svg>',
 );
